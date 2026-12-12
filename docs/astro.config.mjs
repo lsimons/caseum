@@ -71,25 +71,22 @@ export default defineConfig({
 						href: `${base}/apple-touch-icon.png`,
 					},
 				},
-				// Fonts: Merriweather = long-form/body, Merriweather Sans = on-screen/UI.
-				{ tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
-				{
-					tag: 'link',
-					attrs: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: true },
-				},
-				{
-					tag: 'link',
-					attrs: {
-						rel: 'stylesheet',
-						href: 'https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Merriweather+Sans:wght@400;700&display=swap',
-					},
-				},
 			],
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/lsimons/caseum' },
 			],
 			editLink: { baseUrl: 'https://github.com/lsimons/caseum/edit/main/docs/' },
-			customCss: ['./src/styles/custom.css'],
+			// Fonts: Merriweather = long-form/body, Merriweather Sans = on-screen/UI.
+			// Self-hosted rather than loaded from fonts.googleapis.com, so a page
+			// view does not send the visitor's IP address to Google. Same weights
+			// (400, 700) as the Google Fonts URL this replaced.
+			customCss: [
+				'@fontsource/merriweather/400.css',
+				'@fontsource/merriweather/700.css',
+				'@fontsource/merriweather-sans/400.css',
+				'@fontsource/merriweather-sans/700.css',
+				'./src/styles/custom.css',
+			],
 			sidebar: [
 				{ label: 'Overview', link: '/' },
 				{

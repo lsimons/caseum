@@ -12,6 +12,8 @@
   "dependencies": {
     "@astrojs/markdown-remark": "7.3.10",
     "@astrojs/starlight": "0.43.2",
+    "@fontsource/merriweather": "5.3.0",
+    "@fontsource/merriweather-sans": "5.3.0",
     "astro": "7.4.13",
     "sharp": "0.35.6"
   },
