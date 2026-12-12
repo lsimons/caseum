@@ -1,0 +1,18 @@
+# bun configuration for the docs site.
+
+[install]
+# Refuse to resolve any package version published less than 7 days ago
+# (604800 seconds). Same cooldown as `minimum_release_age` in .mise.toml and
+# `minimumReleaseAge` in the shared Renovate preset.
+#
+# Renovate's 7-day wait only covers the packages it updates by name. Lock file
+# maintenance has no release timestamp, so the preset turns the wait off for it
+# and relies on each ecosystem's own cooldown for the transitive dependencies
+# it re-resolves - for bun, this setting. Without it, the weekly automerged lock
+# file maintenance could pull in a transitive version published minutes earlier.
+#
+# It also applies to a local `bun add`/`bun install`: a version that is too new
+# fails to resolve ("blocked by minimum-release-age") instead of installing.
+# Installing an existing bun.lock (`mise run docs-install`, --frozen-lockfile)
+# is not affected.
+minimumReleaseAge = 604800
