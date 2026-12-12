@@ -5,9 +5,16 @@
 minimum_prek_version = "0.3.0"
 default_stages = ["pre-commit"]
 
+# Remote hook repos are pinned to a commit SHA with the tag as a trailing
+# comment, the same way the workflows pin actions: a tag can be moved upstream,
+# a SHA cannot. Renovate's prek manager (in the shared preset) understands the
+# `rev = "<sha>" # <tag>` form and bumps both together.
+# `additional_dependencies` are still unpinned names resolved at hook install;
+# no Renovate manager covers them.
+
 [[repos]]
 repo = "https://github.com/pre-commit/pre-commit-hooks"
-rev = "v6.0.0"
+rev = "3e8a8703264a2f4a69428a0aa4dcb512790b2c8c" # v6.0.0
 hooks = [
   { id = "trailing-whitespace", exclude = '\.mdx?$' },
   { id = "end-of-file-fixer", exclude = '\.(svg|qmd)$' },
@@ -22,7 +29,7 @@ hooks = [
 # Markdown formatting
 [[repos]]
 repo = "https://github.com/hukkin/mdformat"
-rev = "1.0.0"
+rev = "82912cdaea4fb830f751504486a7879c70526547" # 1.0.0
 hooks = [
   {
     id = "mdformat",
@@ -35,7 +42,7 @@ hooks = [
 # Markdown linting
 [[repos]]
 repo = "https://github.com/DavidAnson/markdownlint-cli2"
-rev = "v0.24.2"
+rev = "d4df4cec471ce155946474590d7b95920f623ccb" # v0.24.2
 hooks = [{ id = "markdownlint-cli2", exclude = '\.mdx$' }]
 
 # Broken link checking (uses locally installed lychee)
@@ -82,7 +89,7 @@ hooks = [
 # Commit message linting
 [[repos]]
 repo = "https://github.com/alessandrojcm/commitlint-pre-commit-hook"
-rev = "v9.27.0"
+rev = "1f1ac45c93d1c2ce36b71330252c489a5f4f2724" # v9.27.0
 hooks = [
   {
     id = "commitlint",
