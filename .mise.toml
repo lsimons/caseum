@@ -40,9 +40,13 @@ zizmor = "1.33.1"
 osv-scanner = { version = "2.7.1", slsa_signer_identity = "https://github.com/slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@refs/tags/v2.1.0", slsa_signer_issuer = "https://token.actions.githubusercontent.com" }
 
 [tasks.docs-install]
-description = "Install the site dependencies (bun)"
+description = "Install the site dependencies (bun), exactly as locked"
 dir = "docs"
-run = "bun install"
+# `--frozen-lockfile` fails if package.json and bun.lock disagree, instead of
+# silently re-resolving. CI and the deploy run this task, so without the flag a
+# drifted lockfile would publish transitive versions nobody reviewed. To change
+# dependencies, run `bun add`/`bun install` in docs/ yourself and commit the lock.
+run = "bun install --frozen-lockfile"
 
 [tasks.docs-dev]
 description = "Start the live-reloading dev server"
