@@ -104,11 +104,43 @@ dir = "docs"
 run = """
 out="{{arg(name='out', default='out.png')}}"
 path="{{arg(name='path', default='/caseum/')}}"
-bun run build
-bun run preview --port 4321 > /tmp/astro-preview.log 2>&1 &
-sleep 4
-bunx playwright screenshot --viewport-size=1280,800 "http://localhost:4321${path}" "$out"
-status=$?; pkill -f "astro preview" || true; exit $status
+bun run build || exit 1
+# This used to serve on a fixed port 4321, log to a fixed /tmp path, and clean up
+# with `pkill -f "astro preview"`. When another dev server already held 4321
+# (common with several Astro projects open), it screenshotted *that* site; and
+# the pkill could kill other projects' preview servers.
+#
+# Now: a free port, Astro's own background mode, a check that our server is the
+# one answering, and `astro preview stop`, which only stops this project's server
+# (it is tracked by a lock file under docs/). Background mode is explicit because
+# Astro 7 may background the preview on its own in a non-interactive session, so
+# the PID of `bun run preview` is not the server's PID and killing it is a no-op.
+#
+# `astro preview status` exits 0 whether or not a server is running, so its
+# message is what is checked. A preview you started yourself is left alone.
+if ! bunx astro preview status 2>&1 | grep -q 'No preview server is running'; then
+  echo "docs-screenshot: a preview server for this site is already running:" >&2
+  bunx astro preview status >&2
+  echo "Stop it with: (cd docs && bunx astro preview stop)" >&2
+  exit 1
+fi
+port=$(bun -e 'const s = Bun.listen({ hostname: "127.0.0.1", port: 0, socket: { data() {} } }); console.log(s.port); s.stop(true)')
+bunx astro preview --background --host 127.0.0.1 --port "$port" || exit 1
+ready=0
+for _ in $(seq 1 40); do
+  if curl -sf -o /dev/null "http://127.0.0.1:${port}/caseum/"; then ready=1; break; fi
+  sleep 0.25
+done
+if [ "$ready" -ne 1 ]; then
+  echo "docs-screenshot: preview server did not come up on port ${port}:" >&2
+  bunx astro preview logs >&2
+  bunx astro preview stop
+  exit 1
+fi
+bunx playwright screenshot --viewport-size=1280,800 "http://127.0.0.1:${port}${path}" "$out"
+status=$?
+bunx astro preview stop
+exit $status
 """
 
 [tasks.docs-presentation]
