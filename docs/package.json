@@ -12,14 +12,14 @@
   "dependencies": {
     "@astrojs/markdown-remark": "7.3.10",
     "@astrojs/starlight": "0.43.2",
-    "@fontsource/merriweather": "5.3.0",
-    "@fontsource/merriweather-sans": "5.3.0",
-    "astro": "7.4.13",
+    "@fontsource/merriweather": "5.3.1",
+    "@fontsource/merriweather-sans": "5.3.1",
+    "astro": "7.4.14",
     "sharp": "0.35.6"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "playwright": "1.65.1",
+    "playwright": "1.65.2",
     "typescript": "6.0.3"
   }
 }

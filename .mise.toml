@@ -14,11 +14,11 @@ actionlint = "1.7.12"
 bun = "1.4.5"
 gitleaks = "8.30.1"
 lychee = "0.24.2"
-prek = "0.5.12"
+prek = "0.6.1"
 # Load-bearing, not cosmetic: actionlint exits 0 without ever inspecting a
 # `run:` block if shellcheck is not on PATH, so dropping this pin would silently
 # turn half of `mise run audit` into a no-op.
-shellcheck = "0.11.0"
+shellcheck = "0.12.0"
 zizmor = "1.33.1"
 # Used by `mise run vuln`. Unlike zizmor there is no second version to keep in
 # step: the CI job runs `mise run vuln` through mise-action, so this pin is the
