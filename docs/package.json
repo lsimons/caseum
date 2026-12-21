@@ -10,16 +10,16 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "7.3.10",
-    "@astrojs/starlight": "0.43.2",
+    "@astrojs/markdown-remark": "7.4.0",
+    "@astrojs/starlight": "0.43.3",
     "@fontsource/merriweather": "5.3.1",
     "@fontsource/merriweather-sans": "5.3.1",
-    "astro": "7.4.14",
+    "astro": "7.5.1",
     "sharp": "0.35.6"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "playwright": "1.65.2",
+    "playwright": "1.66.0",
     "typescript": "6.0.3"
   }
 }
