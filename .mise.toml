@@ -11,10 +11,10 @@ lockfile = true
 # below, after its 7-day minimumReleaseAge and only through green CI.
 [tools]
 actionlint = "1.7.12"
-bun = "1.4.5"
+bun = "1.5.0"
 gitleaks = "8.30.1"
 lychee = "0.24.2"
-prek = "0.6.1"
+prek = "0.6.2"
 # Load-bearing, not cosmetic: actionlint exits 0 without ever inspecting a
 # `run:` block if shellcheck is not on PATH, so dropping this pin would silently
 # turn half of `mise run audit` into a no-op.
@@ -37,7 +37,7 @@ zizmor = "1.33.1"
 # new generator tag, `mise lock` fails loudly with "lock-time provenance
 # verification failed": re-check goreleaser.yml at the new release tag and
 # update the identity here, rather than dropping it.
-osv-scanner = { version = "2.7.1", slsa_signer_identity = "https://github.com/slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@refs/tags/v2.1.0", slsa_signer_issuer = "https://token.actions.githubusercontent.com" }
+osv-scanner = { version = "2.8.1", slsa_signer_identity = "https://github.com/slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@refs/tags/v2.1.0", slsa_signer_issuer = "https://token.actions.githubusercontent.com" }
 
 [tasks.docs-install]
 description = "Install the site dependencies (bun), exactly as locked"
@@ -151,7 +151,7 @@ description = "Render the reveal.js introduction deck from its Quarto source"
 # is invisible to `mise install`, so neither CI nor a new contributor pays for a
 # toolchain they will not use. Verified: `mise ls --current` does not list it and
 # `mise install` does not fetch it.
-tools = { "aqua:quarto-dev/quarto-cli" = "1.11.9" }
+tools = { "aqua:quarto-dev/quarto-cli" = "1.11.10" }
 run = "quarto render docs/public/presentations/introduction.qmd"
 
 [tasks.lint]
