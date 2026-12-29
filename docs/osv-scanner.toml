@@ -31,3 +31,44 @@ reason = "css-what via svgo only; svgo is not invoked (svgoOptimizer not configu
 id = "GHSA-9j36-46c5-8qff"
 effectiveUntil = 2027-02-10
 reason = "css-what via svgo only; svgo is not invoked (svgoOptimizer not configured). No fix within svgo's ^7 range. See comment above."
+
+# domutils 3.2.2: six denial-of-service advisories (deeply nested or very
+# large documents) published 2026-12-22, fixed in 4.1.0.
+#
+# Not reachable in this site, for the same reason as css-what above: domutils
+# is used only by css-select 6.0.0, which is used only by svgo 4.1.0. Even if
+# svgo ran, the input would be this repository's own committed SVGs, not
+# attacker-controlled data.
+#
+# Not fixable by upgrading yet: css-select 6.0.0 requires domutils ^3.2.2, and
+# there is no patched 3.x. When svgo moves to a css-select that uses domutils
+# ^4.1, Renovate will bring it in and these entries can go.
+[[IgnoredVulns]]
+id = "GHSA-42h4-gpjh-8xhf"
+effectiveUntil = 2027-02-10
+reason = "domutils via svgo only; svgo is not invoked (svgoOptimizer not configured). No fix within css-select's ^3 range. See comment above."
+
+[[IgnoredVulns]]
+id = "GHSA-5pwf-qwq7-cwxj"
+effectiveUntil = 2027-02-10
+reason = "domutils via svgo only; svgo is not invoked (svgoOptimizer not configured). No fix within css-select's ^3 range. See comment above."
+
+[[IgnoredVulns]]
+id = "GHSA-67qx-9g9r-35qr"
+effectiveUntil = 2027-02-10
+reason = "domutils via svgo only; svgo is not invoked (svgoOptimizer not configured). No fix within css-select's ^3 range. See comment above."
+
+[[IgnoredVulns]]
+id = "GHSA-f3vc-4w2g-4762"
+effectiveUntil = 2027-02-10
+reason = "domutils via svgo only; svgo is not invoked (svgoOptimizer not configured). No fix within css-select's ^3 range. See comment above."
+
+[[IgnoredVulns]]
+id = "GHSA-pvqx-4ghw-x6gp"
+effectiveUntil = 2027-02-10
+reason = "domutils via svgo only; svgo is not invoked (svgoOptimizer not configured). No fix within css-select's ^3 range. See comment above."
+
+[[IgnoredVulns]]
+id = "GHSA-qx47-vpjg-465w"
+effectiveUntil = 2027-02-10
+reason = "domutils via svgo only; svgo is not invoked (svgoOptimizer not configured). No fix within css-select's ^3 range. See comment above."
